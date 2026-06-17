@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator for Government Exams (UPSC, SSC, Bank, Railway)</title>
+    <meta name="description" content="Calculate your exact age as per official government exam cutoff dates. Perfect for UPSC, SSC CGL, IBPS, and Railway aspirants.">
+    
+    <!-- SEO Schema Markup for Google Search -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Exam Age Calculator",
+      "operatingSystem": "All",
+      "applicationCategory": "BusinessApplication",
+      "description": "Calculate exact age eligibility criteria for UPSC, SSC, Bank, and State PSC Exams."
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+            color: #166534;
+        }
+
+        .age-output {
+            font-size: 18px;
+            font-weight: bold;
+            color: #14532d;
+        }
+
+        .ad-space {
+            width: 100%;
+            max-width: 600px;
+            background: #e2e8f0;
+            color: #64748b;
+            text-align: center;
+            padding: 15px 0;
+            margin: 20px 0;
+            border: 2px dashed #cbd5e1;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        /* SEO Articles Styling */
+        .seo-content {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+        .seo-content h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-top: 25px;
+        }
+        .seo-content h3 {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+        .seo-content p, .seo-content li {
+            color: #475569;
+            font-size: 14px;
+        }
+        .seo-content ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ad-space" id="top-ad">Advertisement Space (Responsive Banner)</div>
+
+    <div class="container">
+        <h1>Exam Age Calculator</h1>
+        <p class="subtitle">Check your eligibility criteria for UPSC, SSC, Bank, & State PSC Exams</p>
+        
+        <div class="form-group">
+            <label for="dob">Enter Your Date of Birth (DOB):</label>
+            <input type="date" id="dob" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cutoff">Exam Cutoff Date (e.g., 01-08-2026):</label>
+            <input type="date" id="cutoff" required>
+        </div>
+
+        <button onclick="calculateAge()">Calculate Exact Age</button>
+
+        <div class="result-box" id="resultBox">
+            <h3>Your Eligibility Age:</h3>
+            <p class="age-output" id="ageOutput"></p>
+            <p style="font-size: 13px; color: #475569; margin-bottom: 0;">
+                *Double check this with your official exam notification.
+            </p>
+        </div>
+    </div>
+
+    <div class="ad-space" id="bottom-ad">Advertisement Space (Responsive Banner)</div>
+
+    <!-- SEO KEYWORD CONTENT SECTION FOR GOOGLE RANKING -->
+    <div class="seo-content">
+        <h2>How to Calculate Age for Government Exams</h2>
+        <p>Most premier competitive exams utilize a specific cutoff date rather than the current day to judge candidate eligibility. Missing or exceeding this requirement by even a single day can lead to disqualification. This tool helps you accurately cross-reference your timeline down to the day.</p>
+        
+        <h2>Standard Cutoff Criteria Across Formats</h2>
+        
+        <h3>1. UPSC Civil Services Exam</h3>
+        <p>The Union Public Service Commission typically sets August 1st of the exam year as the definitive benchmark date. Candidates generally must fall within the 21 to 32 years bracket, with relaxations applied for reserved categories.</p>
+
+        <h3>2. SSC CGL Eligibility</h3>
+        <p>The Staff Selection Commission varies its target deadlines based on notification cycles (often using January 1st or August 1st). Ensure you check your active circular before setting the parameters.</p>
+
+        <h3>3. IBPS & Banking Sector</h3>
+        <p>Bank PO and Clerk notification deadlines generally lock onto the exact start date of the registration month. The standard age range for applicants is 20 to 30 years.</p>
+    </div>
+
+    <script>
+        document.getElementById('cutoff').valueAsDate = new Date();
+
+        function calculateAge() {
+            const dobInput = document.getElementById('dob').value;
+            const cutoffInput = document.getElementById('cutoff').value;
+
+            if (!dobInput || !cutoffInput) {
+                alert("Please fill in both dates.");
+                return;
+            }
+
+            const [dobYear, dobMonth, dobDay] = dobInput.split('-').map(Number);
+            const [cutYear, cutMonth, cutDay] = cutoffInput.split('-').map(Number);
+
+            const dob = new Date(dobYear, dobMonth - 1, dobDay);
+            const cutoff = new Date(cutYear, cutMonth - 1, cutDay);
+
+            if (dob > cutoff) {
+                alert("Date of Birth cannot be greater than the Exam Cutoff Date.");
+                return;
+            }
+
+            let years = cutoff.getFullYear() - dob.getFullYear();
+            let months = cutoff.getMonth() - dob.getMonth();
+            let days = cutoff.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                const targetMonth = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0);
+                days += targetMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const resultBox = document.getElementById('resultBox');
+            const ageOutput = document.getElementById('ageOutput');
+            
+            ageOutput.innerHTML = `${years} Years, ${months} Months, and ${days} Days`;
+            resultBox.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
